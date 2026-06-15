@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contacto — AsturiasLex | Te llamamos nosotros</title>
+<link rel="stylesheet" href="contacto.css">
+</head>
+<body>
+
+<nav>
+  <div class="logo">Asturias<span>Lex</span></div>
+</nav>
+
+<main>
+  <div class="card">
+
+    <!-- PASO 1: Datos mínimos -->
+    <div class="paso activo" id="paso-datos">
+      <div class="eyebrow"><span>Te llamamos nosotros</span></div>
+      <h1>Déjanos tu móvil y <em>te contactamos.</em></h1>
+      <p class="card-desc">No necesitas rellenar formularios largos. Solo dinos cómo te llamas, qué necesitas y cuándo prefieres que te llame un abogado especialista.</p>
+
+      <form id="formDatos">
+        <div class="campo">
+          <label>¿Cómo te llamas?</label>
+          <input type="text" id="nombre" placeholder="Tu nombre" required>
+        </div>
+        <div class="campo">
+          <label>¿Qué tema necesitas tratar?</label>
+          <select id="area" required>
+            <option value="" disabled selected>Selecciona el área</option>
+            <option>Herencias y sucesiones</option>
+            <option>Divorcio y familia</option>
+            <option>Deudas / Ley 2ª Oportunidad</option>
+            <option>Laboral / Despido</option>
+            <option>Accidente / Lesiones</option>
+            <option>Bancario / Hipotecas</option>
+            <option>Otro asunto</option>
+          </select>
+        </div>
+        <div class="campo">
+          <label>¿Cuándo te viene bien la llamada?</label>
+          <select id="momento" required>
+            <option value="" disabled selected>Selecciona</option>
+            <option>Cuanto antes, es urgente</option>
+            <option>Por la mañana</option>
+            <option>Por la tarde</option>
+            <option>Me da igual la hora</option>
+          </select>
+        </div>
+        <div class="campo">
+          <label>Tu móvil</label>
+          <input type="tel" id="movil" placeholder="6XX XXX XXX" required>
+        </div>
+        <div class="check-campo">
+          <input type="checkbox" id="rgpd" required>
+          <span>Acepto la <a href="#" onclick="return false;">Política de Privacidad</a> y que se use mi móvil para que un abogado me contacte.</span>
+        </div>
+        <button type="submit" class="btn">Recibir llamada de un abogado →</button>
+        <p class="nota">🔒 Confidencial · Verificamos tu móvil por SMS · Sin compromiso</p>
+      </form>
+    </div>
+
+    <!-- PASO 2: Verificación SMS -->
+    <div class="paso" id="paso-sms">
+      <div class="sms-head">
+        <div class="ico">📱</div>
+        <h2>Confirma que es tu móvil</h2>
+        <p>Hemos enviado un código al <span id="movilMostrado"></span></p>
+      </div>
+      <div class="cod-row">
+        <input type="tel" maxlength="1" class="dig" id="d1">
+        <input type="tel" maxlength="1" class="dig" id="d2">
+        <input type="tel" maxlength="1" class="dig" id="d3">
+        <input type="tel" maxlength="1" class="dig" id="d4">
+      </div>
+      <p class="error-sms" id="errorSms"></p>
+      <button class="btn" id="btnVerificar">Confirmar código →</button>
+      <p class="reenviar">¿No te llegó? <button id="btnReenviar">Reenviar código</button></p>
+      <button class="volver" id="btnVolver">← Cambiar de número</button>
+    </div>
+
+    <!-- PASO 3: Gracias -->
+    <div class="paso" id="paso-gracias">
+      <div class="gracias">
+        <div class="check">✅</div>
+        <h2>Listo</h2>
+        <p><span class="nombre-saludo" id="saludoNombre"></span>, un abogado especialista te llamará al móvil que has confirmado. No tienes que hacer nada más.</p>
+      </div>
+    </div>
+
+  </div>
+</main>
+
+<footer>
+  <p>© 2026 AsturiasLex · Servicio de intermediación independiente · No somos un despacho de abogados</p>
+</footer>
+
+<script>
+  let codigoSMS = '';
+
+  const $ = id => document.getElementById(id);
+
+  function irPaso(id) {
+    document.querySelectorAll('.paso').forEach(p => p.classList.remove('activo'));
+    $(id).classList.add('activo');
+  }
+
+  // PASO 1 → 2
+  $('formDatos').addEventListener('submit', function(e) {
+    e.preventDefault();
+    const movil = $('movil').value.trim();
+    if (!movil) return;
+
+    codigoSMS = Math.floor(1000 + Math.random() * 9000).toString();
+    console.log('Código SMS:', codigoSMS);
+    alert('📱 [DEMO] Tu código es: ' + codigoSMS);
+
+    const enmascarado = movil.slice(0,3) + '*** ***' + movil.slice(-2);
+    $('movilMostrado').textContent = enmascarado;
+    $('saludoNombre').textContent = $('nombre').value.trim();
+
+    irPaso('paso-sms');
+    $('d1').focus();
+    iniciarReenvio();
+  });
+
+  // Navegación dígitos
+  document.querySelectorAll('.dig').forEach((input, i, inputs) => {
+    input.addEventListener('input', function() {
+      this.value = this.value.replace(/\D/g, '');
+      if (this.value && i < inputs.length - 1) inputs[i + 1].focus();
+    });
+    input.addEventListener('keydown', function(e) {
+      if (e.key === 'Backspace' && !this.value && i > 0) inputs[i - 1].focus();
+    });
+  });
+
+  // Verificar
+  $('btnVerificar').addEventListener('click', function() {
+    const inputs = document.querySelectorAll('.dig');
+    const introducido = Array.from(inputs).map(i => i.value).join('');
+    if (introducido.length < 4) {
+      $('errorSms').textContent = 'Introduce los 4 dígitos.';
+      return;
+    }
+    if (introducido === codigoSMS) {
+      inputs.forEach(i => i.classList.add('ok'));
+      $('errorSms').textContent = '';
+      setTimeout(() => irPaso('paso-gracias'), 500);
+    } else {
+      inputs.forEach(i => { i.classList.add('err'); i.value = ''; });
+      $('errorSms').textContent = 'Código incorrecto. Inténtalo de nuevo.';
+      setTimeout(() => inputs.forEach(i => i.classList.remove('err')), 500);
+      inputs[0].focus();
+    }
+  });
+
+  // Reenvío con cuenta atrás
+  let intervalo;
+  function iniciarReenvio() {
+    const btn = $('btnReenviar');
+    btn.disabled = true;
+    let seg = 30;
+    btn.textContent = 'Reenviar en ' + seg + 's';
+    clearInterval(intervalo);
+    intervalo = setInterval(() => {
+      seg--;
+      btn.textContent = 'Reenviar en ' + seg + 's';
+      if (seg <= 0) {
+        clearInterval(intervalo);
+        btn.disabled = false;
+        btn.textContent = 'Reenviar código';
+      }
+    }, 1000);
+  }
+
+  $('btnReenviar').addEventListener('click', function() {
+    codigoSMS = Math.floor(1000 + Math.random() * 9000).toString();
+    alert('📱 [DEMO] Nuevo código: ' + codigoSMS);
+    document.querySelectorAll('.dig').forEach(i => i.value = '');
+    $('errorSms').textContent = '';
+    $('d1').focus();
+    iniciarReenvio();
+  });
+
+  // Volver a cambiar número
+  $('btnVolver').addEventListener('click', function() {
+    clearInterval(intervalo);
+    irPaso('paso-datos');
+  });
+</script>
+</body>
+</html>
