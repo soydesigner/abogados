@@ -1,0 +1,1054 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>¿Necesitas un abogado en Asturias? | Te conectamos con el especialista</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500&display=swap');
+
+  :root {
+    --negro:    #0a0a0a;
+    --carbon:   #141414;
+    --gris1:    #1e1e1e;
+    --gris2:    #2a2a2a;
+    --gris3:    #888;
+    --blanco:   #f5f5f0;
+    --oro:      #c9a84c;
+    --oro-claro:#e8c97a;
+    --rojo:     #8b1a1a;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--negro);
+    color: var(--blanco);
+    line-height: 1.6;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 48px;
+    background: rgba(10,10,10,0.96);
+    border-bottom: 1px solid #1e1e1e;
+  }
+
+  .logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.6rem;
+    letter-spacing: 0.12em;
+    color: var(--blanco);
+  }
+
+  .logo span { color: var(--oro); }
+
+  .nav-btn {
+    background: var(--oro);
+    color: var(--negro);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 10px 24px;
+    border: none;
+    cursor: pointer;
+    text-decoration: none;
+    transition: background 0.2s;
+  }
+
+  .nav-btn:hover { background: var(--oro-claro); }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    padding: 100px 48px 60px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: 'LEX';
+    position: absolute;
+    right: -40px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 28vw;
+    color: rgba(201,168,76,0.04);
+    line-height: 1;
+    pointer-events: none;
+    user-select: none;
+  }
+
+  .hero-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    width: 100%;
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr;
+    gap: 80px;
+    align-items: center;
+  }
+
+  .hero-eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 28px;
+  }
+
+  .hero-eyebrow span {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--oro);
+  }
+
+  .hero-eyebrow::before {
+    content: '';
+    display: block;
+    width: 32px;
+    height: 1px;
+    background: var(--oro);
+  }
+
+  .hero h1 {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(2.8rem, 5vw, 5rem);
+    font-weight: 400;
+    line-height: 1.05;
+    color: var(--blanco);
+    margin-bottom: 24px;
+    letter-spacing: -0.02em;
+  }
+
+  .hero h1 em {
+    font-style: italic;
+    color: var(--oro);
+  }
+
+  .hero-desc {
+    font-size: 1rem;
+    color: var(--gris3);
+    max-width: 460px;
+    margin-bottom: 40px;
+    font-weight: 300;
+    line-height: 1.8;
+  }
+
+  .hero-garantias {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .garantia {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 13px;
+    color: #aaa;
+    font-weight: 300;
+  }
+
+  .garantia::before {
+    content: '';
+    display: block;
+    width: 6px;
+    height: 6px;
+    background: var(--oro);
+    flex-shrink: 0;
+  }
+
+  /* ── FORMULARIO ── */
+  .form-box {
+    background: var(--carbon);
+    border: 1px solid #2a2a2a;
+    border-top: 3px solid var(--oro);
+    padding: 36px 32px;
+  }
+
+  .form-box-titulo {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.3rem;
+    color: var(--blanco);
+    margin-bottom: 6px;
+  }
+
+  .form-box-sub {
+    font-size: 12px;
+    color: var(--gris3);
+    margin-bottom: 24px;
+    font-weight: 300;
+  }
+
+  /* SELECTOR ESPECIALIDAD */
+  .especialidades {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-bottom: 20px;
+  }
+
+  .esp-btn {
+    background: var(--gris1);
+    border: 1px solid #2a2a2a;
+    color: #aaa;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 12px;
+    font-weight: 500;
+    padding: 10px 8px;
+    cursor: pointer;
+    text-align: center;
+    transition: all 0.15s;
+    line-height: 1.3;
+  }
+
+  .esp-btn:hover { border-color: var(--oro); color: var(--oro); }
+  .esp-btn.activo { background: var(--oro); border-color: var(--oro); color: var(--negro); font-weight: 700; }
+
+  .campo {
+    margin-bottom: 14px;
+  }
+
+  .campo label {
+    display: block;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--gris3);
+    margin-bottom: 6px;
+  }
+
+  .campo input,
+  .campo select,
+  .campo textarea {
+    width: 100%;
+    background: var(--gris1);
+    border: 1px solid #2a2a2a;
+    color: var(--blanco);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    font-weight: 300;
+    padding: 11px 14px;
+    transition: border-color 0.2s;
+    appearance: none;
+    resize: none;
+  }
+
+  .campo input:focus,
+  .campo select:focus,
+  .campo textarea:focus {
+    outline: none;
+    border-color: var(--oro);
+  }
+
+  .campo select option { background: var(--gris1); }
+
+  .check-campo {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin-bottom: 16px;
+    font-size: 11px;
+    color: var(--gris3);
+    line-height: 1.6;
+  }
+
+  .check-campo input[type="checkbox"] {
+    width: 15px;
+    height: 15px;
+    min-width: 15px;
+    accent-color: var(--oro);
+    margin-top: 2px;
+  }
+
+  .check-campo a { color: var(--oro); }
+
+  .btn-enviar {
+    width: 100%;
+    background: var(--oro);
+    color: var(--negro);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    border: none;
+    padding: 15px;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+
+  .btn-enviar:hover { background: var(--oro-claro); }
+
+  .form-nota {
+    font-size: 11px;
+    color: #555;
+    text-align: center;
+    margin-top: 12px;
+  }
+
+  /* ── SMS ── */
+  .sms-box {
+    display: none;
+    text-align: center;
+    padding: 16px 0;
+  }
+
+  .sms-box .ico { font-size: 36px; margin-bottom: 12px; }
+
+  .sms-box h3 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.2rem;
+    margin-bottom: 8px;
+  }
+
+  .sms-box p { font-size: 12px; color: var(--gris3); margin-bottom: 20px; }
+  .sms-box p span { color: var(--blanco); font-weight: 500; }
+
+  .cod-row {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    margin-bottom: 14px;
+  }
+
+  .cod-row input {
+    width: 50px;
+    height: 56px;
+    background: var(--gris1);
+    border: 2px solid #2a2a2a;
+    color: var(--blanco);
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.8rem;
+    text-align: center;
+    transition: border-color 0.2s;
+  }
+
+  .cod-row input:focus { outline: none; border-color: var(--oro); }
+  .cod-row input.ok { border-color: #22c55e; }
+  .cod-row input.err { border-color: var(--rojo); animation: shake 0.3s; }
+
+  @keyframes shake {
+    0%,100% { transform: translateX(0); }
+    25% { transform: translateX(-5px); }
+    75% { transform: translateX(5px); }
+  }
+
+  .error-sms { font-size: 12px; color: #ef4444; min-height: 16px; margin-bottom: 10px; }
+
+  .btn-verificar {
+    width: 100%;
+    background: var(--oro);
+    color: var(--negro);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    border: none;
+    padding: 13px;
+    cursor: pointer;
+    margin-bottom: 12px;
+    transition: background 0.2s;
+  }
+
+  .btn-verificar:hover { background: var(--oro-claro); }
+
+  .reenviar { font-size: 11px; color: #555; }
+  .reenviar button { background: none; border: none; color: var(--oro); font-size: 11px; cursor: pointer; text-decoration: underline; }
+  .reenviar button:disabled { color: #444; cursor: not-allowed; text-decoration: none; }
+
+  /* ── GRACIAS ── */
+  .gracias-box {
+    display: none;
+    text-align: center;
+    padding: 16px 0;
+  }
+
+  .gracias-box .check { font-size: 44px; margin-bottom: 12px; }
+
+  .gracias-box h3 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.3rem;
+    margin-bottom: 8px;
+    color: var(--oro);
+  }
+
+  .gracias-box p { font-size: 13px; color: var(--gris3); font-weight: 300; }
+
+  /* ── ESPECIALIDADES ── */
+  .areas {
+    background: var(--carbon);
+    border-top: 1px solid #1e1e1e;
+    border-bottom: 1px solid #1e1e1e;
+    padding: 80px 48px;
+  }
+
+  .areas-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .areas-eyebrow {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--oro);
+    margin-bottom: 40px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .areas-eyebrow::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: #2a2a2a;
+  }
+
+  .areas-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: #1e1e1e;
+  }
+
+  .area {
+    background: var(--carbon);
+    padding: 32px 28px;
+    transition: background 0.2s;
+    cursor: pointer;
+  }
+
+  .area:hover { background: var(--gris1); }
+
+  .area-ico { font-size: 28px; margin-bottom: 14px; }
+
+  .area h3 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.1rem;
+    font-weight: 400;
+    color: var(--blanco);
+    margin-bottom: 8px;
+  }
+
+  .area p {
+    font-size: 13px;
+    color: var(--gris3);
+    font-weight: 300;
+    line-height: 1.6;
+  }
+
+  .area-precio {
+    margin-top: 16px;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--oro);
+  }
+
+  /* ── URGENCIA ── */
+  .urgencia {
+    padding: 80px 48px;
+    max-width: 1100px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+  }
+
+  .urgencia h2 {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(1.8rem, 3vw, 2.8rem);
+    font-weight: 400;
+    line-height: 1.15;
+    margin-bottom: 24px;
+  }
+
+  .urgencia h2 em {
+    font-style: italic;
+    color: var(--oro);
+  }
+
+  .urgencia p {
+    font-size: 14px;
+    color: var(--gris3);
+    font-weight: 300;
+    line-height: 1.8;
+    margin-bottom: 28px;
+  }
+
+  .urgencia-btn {
+    display: inline-block;
+    background: transparent;
+    border: 1px solid var(--oro);
+    color: var(--oro);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 13px 28px;
+    text-decoration: none;
+    transition: all 0.2s;
+  }
+
+  .urgencia-btn:hover {
+    background: var(--oro);
+    color: var(--negro);
+  }
+
+  .urgencia-stats {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    border-left: 1px solid #1e1e1e;
+    padding-left: 60px;
+  }
+
+  .ustat {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .ustat-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 3.5rem;
+    color: var(--oro);
+    line-height: 1;
+    letter-spacing: 0.04em;
+  }
+
+  .ustat-label {
+    font-size: 12px;
+    color: var(--gris3);
+    font-weight: 300;
+    margin-top: 4px;
+  }
+
+  .ustat-divider {
+    width: 32px;
+    height: 1px;
+    background: #2a2a2a;
+    margin: 4px 0;
+  }
+
+  /* ── PROCESO ── */
+  .proceso {
+    background: var(--carbon);
+    border-top: 1px solid #1e1e1e;
+    padding: 80px 48px;
+  }
+
+  .proceso-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .proceso-titulo {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(1.6rem, 3vw, 2.4rem);
+    font-weight: 400;
+    margin-bottom: 48px;
+    max-width: 500px;
+  }
+
+  .proceso-pasos {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0;
+    position: relative;
+  }
+
+  .proceso-pasos::before {
+    content: '';
+    position: absolute;
+    top: 20px;
+    left: 5%;
+    right: 5%;
+    height: 1px;
+    background: #2a2a2a;
+    z-index: 0;
+  }
+
+  .paso {
+    padding: 0 20px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .paso-num {
+    width: 40px;
+    height: 40px;
+    background: var(--negro);
+    border: 1px solid var(--oro);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.1rem;
+    color: var(--oro);
+    margin-bottom: 20px;
+  }
+
+  .paso h4 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1rem;
+    font-weight: 400;
+    margin-bottom: 8px;
+  }
+
+  .paso p {
+    font-size: 12px;
+    color: var(--gris3);
+    font-weight: 300;
+    line-height: 1.6;
+  }
+
+  /* ── LEGAL ── */
+  .legal-sec {
+    background: var(--negro);
+    border-top: 1px solid #1a1a1a;
+    padding: 60px 48px;
+  }
+
+  .legal-inner {
+    max-width: 860px;
+    margin: 0 auto;
+  }
+
+  .legal-inner h2 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.3rem;
+    font-weight: 400;
+    color: var(--blanco);
+    margin-bottom: 20px;
+  }
+
+  .ltabs {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 24px;
+    flex-wrap: wrap;
+  }
+
+  .ltab {
+    background: transparent;
+    border: 1px solid #2a2a2a;
+    color: var(--gris3);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 7px 16px;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .ltab.active { background: var(--oro); border-color: var(--oro); color: var(--negro); }
+
+  .lcont { display: none; }
+  .lcont.active { display: block; }
+
+  .lcont h3 {
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--oro);
+    margin: 20px 0 6px;
+  }
+
+  .lcont p, .lcont li {
+    font-size: 12px;
+    color: var(--gris3);
+    line-height: 1.7;
+    font-weight: 300;
+    margin-bottom: 6px;
+  }
+
+  .lcont ul { padding-left: 16px; }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--carbon);
+    border-top: 1px solid #1a1a1a;
+    padding: 28px 48px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  footer p { font-size: 11px; color: #444; }
+  footer a { color: var(--oro); text-decoration: none; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 768px) {
+    nav { padding: 16px 20px; }
+    .hero { padding: 90px 20px 50px; }
+    .hero-inner { grid-template-columns: 1fr; gap: 40px; }
+    .areas { padding: 60px 20px; }
+    .areas-grid { grid-template-columns: 1fr; }
+    .urgencia { grid-template-columns: 1fr; padding: 60px 20px; gap: 40px; }
+    .urgencia-stats { border-left: none; border-top: 1px solid #1e1e1e; padding-left: 0; padding-top: 32px; flex-direction: row; flex-wrap: wrap; gap: 32px; }
+    .proceso { padding: 60px 20px; }
+    .proceso-pasos { grid-template-columns: 1fr 1fr; gap: 32px; }
+    .proceso-pasos::before { display: none; }
+    .legal-sec { padding: 40px 20px; }
+    footer { padding: 24px 20px; flex-direction: column; text-align: center; }
+    .especialidades { grid-template-columns: 1fr 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">Asturias<span>Lex</span></div>
+  <a href="#formulario" class="nav-btn">Cuéntanos tu caso</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="formulario">
+  <div class="hero-inner">
+    <!-- Izquierda -->
+    <div>
+      <div class="hero-eyebrow"><span>Asesoramiento jurídico · Asturias</span></div>
+      <h1>Tu problema legal<br>merece una<br><em>respuesta hoy.</em></h1>
+      <p class="hero-desc">Conectamos a personas con situaciones legales urgentes con los mejores despachos de Asturias. Te ponemos en contacto sin coste y sin compromiso.</p>
+      <div class="hero-garantias">
+        <div class="garantia">Respuesta en menos de 2 horas en casos urgentes</div>
+        <div class="garantia">Despachos verificados y especializados en Asturias</div>
+        <div class="garantia">Te conectamos sin coste — tú decides si continúas</div>
+        <div class="garantia">Datos protegidos y tratados con total confidencialidad</div>
+      </div>
+    </div>
+
+    <!-- Formulario -->
+    <div class="form-box">
+      <div class="form-box-titulo">Cuéntanos tu caso</div>
+      <div class="form-box-sub">Selecciona el área y te asignamos el especialista adecuado</div>
+
+      <form id="leadForm">
+        <!-- Selector especialidad -->
+        <div class="especialidades">
+          <button type="button" class="esp-btn" data-esp="herencia">⚖️ Herencias</button>
+          <button type="button" class="esp-btn" data-esp="divorcio">💔 Divorcio</button>
+          <button type="button" class="esp-btn" data-esp="deuda">💳 Deudas / 2ª Oportunidad</button>
+          <button type="button" class="esp-btn" data-esp="laboral">👷 Laboral / Despido</button>
+          <button type="button" class="esp-btn" data-esp="accidente">🚗 Accidente / Lesiones</button>
+          <button type="button" class="esp-btn" data-esp="otro">📋 Otro asunto</button>
+        </div>
+        <input type="hidden" id="especialidad" value="">
+
+        <div class="campo">
+          <label>Tu nombre</label>
+          <input type="text" placeholder="Nombre y apellido" required>
+        </div>
+        <div class="campo">
+          <label>Teléfono</label>
+          <input type="tel" id="tel-lead" placeholder="6XX XXX XXX" required>
+        </div>
+        <div class="campo">
+          <label>¿Cuándo necesitas ayuda?</label>
+          <select required>
+            <option value="" disabled selected>Selecciona</option>
+            <option>Es urgente — lo antes posible</option>
+            <option>Esta semana</option>
+            <option>En los próximos días</option>
+            <option>Solo quiero información</option>
+          </select>
+        </div>
+        <div class="check-campo">
+          <input type="checkbox" required>
+          <span>Acepto la <a href="#legal">Política de Privacidad</a> y que mis datos sean utilizados para ponerme en contacto con un abogado especialista.</span>
+        </div>
+        <button type="submit" class="btn-enviar">Solicitar contacto con un abogado →</button>
+        <p class="form-nota">🔒 Confidencial · Te contactamos sin compromiso</p>
+      </form>
+
+      <!-- SMS -->
+      <div class="sms-box" id="sms-box">
+        <div class="ico">📱</div>
+        <h3>Verifica tu teléfono</h3>
+        <p>Código enviado al <span id="tel-mostrado"></span></p>
+        <div class="cod-row">
+          <input type="tel" maxlength="1" class="dig" id="d1">
+          <input type="tel" maxlength="1" class="dig" id="d2">
+          <input type="tel" maxlength="1" class="dig" id="d3">
+          <input type="tel" maxlength="1" class="dig" id="d4">
+        </div>
+        <p class="error-sms" id="error-sms"></p>
+        <button class="btn-verificar" id="btn-verificar">Confirmar código →</button>
+        <p class="reenviar">¿No llegó? <button id="btn-reenviar">Reenviar</button></p>
+      </div>
+
+      <!-- Gracias -->
+      <div class="gracias-box" id="gracias-box">
+        <div class="check">✅</div>
+        <h3>Consulta registrada</h3>
+        <p>Un abogado especialista en tu caso se pondrá en contacto contigo en menos de 2 horas.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ÁREAS DE PRÁCTICA -->
+<section class="areas">
+  <div class="areas-inner">
+    <div class="areas-eyebrow">Áreas de especialización</div>
+    <div class="areas-grid">
+      <div class="area">
+        <div class="area-ico">⚖️</div>
+        <h3>Herencias y Sucesiones</h3>
+        <p>Tramitación completa de herencias, testamentos, impuesto de sucesiones y conflictos entre herederos.</p>
+        <div class="area-precio">Especialistas disponibles</div>
+      </div>
+      <div class="area">
+        <div class="area-ico">💔</div>
+        <h3>Divorcios y Familia</h3>
+        <p>Separaciones, divorcios de mutuo acuerdo o contencioso, custodia de hijos y pensiones alimenticias.</p>
+        <div class="area-precio">Especialistas disponibles</div>
+      </div>
+      <div class="area">
+        <div class="area-ico">💳</div>
+        <h3>Ley de Segunda Oportunidad</h3>
+        <p>Cancelación legal de deudas para particulares y autónomos. Sal de la situación de sobreendeudamiento.</p>
+        <div class="area-precio">Especialistas disponibles</div>
+      </div>
+      <div class="area">
+        <div class="area-ico">👷</div>
+        <h3>Derecho Laboral</h3>
+        <p>Despidos improcedentes, ERTEs, accidentes laborales y reclamación de cantidades a empresas.</p>
+        <div class="area-precio">Especialistas disponibles</div>
+      </div>
+      <div class="area">
+        <div class="area-ico">🚗</div>
+        <h3>Accidentes y Lesiones</h3>
+        <p>Reclamación de indemnizaciones por accidentes de tráfico, negligencias médicas y daños personales.</p>
+        <div class="area-precio">Especialistas disponibles</div>
+      </div>
+      <div class="area">
+        <div class="area-ico">🏦</div>
+        <h3>Bancario y Hipotecas</h3>
+        <p>Reclamación de cláusulas abusivas, IRPH, gastos de hipoteca y tarjetas revolving.</p>
+        <div class="area-precio">Especialistas disponibles</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- URGENCIA -->
+<section>
+  <div class="urgencia">
+    <div>
+      <h2>Cada día sin asesoramiento puede <em>costar caro.</em></h2>
+      <p>En muchos asuntos legales el tiempo juega en contra. Cuanto antes hables con un especialista, más opciones tendrás de proteger tus intereses y tomar la mejor decisión.</p>
+      <p>Por eso conectamos tu caso con el especialista adecuado en menos de 2 horas. Sin burocracia, sin esperas.</p>
+      <a href="#formulario" class="urgencia-btn">Consultar mi caso ahora</a>
+    </div>
+    <div class="urgencia-stats">
+      <div class="ustat">
+        <div class="ustat-num">⏳</div>
+        <div class="ustat-label">Muchos derechos legales tienen plazo. Consultar pronto evita perderlos</div>
+      </div>
+      <div class="ustat-divider"></div>
+      <div class="ustat">
+        <div class="ustat-num">6</div>
+        <div class="ustat-label">Áreas legales cubiertas por despachos especializados</div>
+      </div>
+      <div class="ustat-divider"></div>
+      <div class="ustat">
+        <div class="ustat-num">2H</div>
+        <div class="ustat-label">Objetivo de tiempo hasta el primer contacto</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROMESA -->
+<section class="proceso">
+  <div class="proceso-inner">
+    <div style="max-width:680px;margin:0 auto;text-align:center;padding:20px 0 10px">
+      <div style="font-size:10px;font-weight:600;letter-spacing:0.2em;text-transform:uppercase;color:var(--oro);margin-bottom:20px">Nuestra promesa</div>
+      <div class="proceso-titulo" style="max-width:100%;text-align:center;font-size:clamp(1.6rem,3vw,2.6rem)">Te encontramos el abogado <em style="font-style:italic;color:var(--oro)">perfecto para tu caso.</em></div>
+      <p style="font-size:14px;color:var(--gris3);font-weight:300;line-height:1.8;margin-top:20px">Cuéntanos tu situación y nosotros nos encargamos de todo. Sin búsquedas, sin comparar despachos, sin perder tiempo. Solo el especialista que necesitas, contactándote hoy.</p>
+      <a href="#formulario" style="display:inline-block;margin-top:28px;background:transparent;border:1px solid var(--oro);color:var(--oro);font-family:'DM Sans',sans-serif;font-size:12px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;padding:13px 32px;text-decoration:none;transition:all 0.2s" onmouseover="this.style.background='var(--oro)';this.style.color='var(--negro)'" onmouseout="this.style.background='transparent';this.style.color='var(--oro)'">Quiero mi abogado ahora →</a>
+    </div>
+  </div>
+</section>
+
+<!-- LEGAL -->
+<section class="legal-sec" id="legal">
+  <div class="legal-inner">
+    <h2>Información Legal</h2>
+    <div class="ltabs">
+      <button class="ltab active" onclick="verLegal('privacidad')">Privacidad</button>
+      <button class="ltab" onclick="verLegal('aviso')">Aviso Legal</button>
+      <button class="ltab" onclick="verLegal('cookies')">Cookies</button>
+    </div>
+    <div class="lcont active" id="lc-privacidad">
+      <h3>Responsable</h3>
+      <p>AsturiasLex, servicio de intermediación independiente entre particulares y despachos de abogados. Contacto: info@asturiaslex.es</p>
+      <h3>Datos recogidos</h3>
+      <ul>
+        <li>Nombre, teléfono verificado por SMS y área legal de interés</li>
+        <li>No recogemos datos sensibles sobre el caso</li>
+      </ul>
+      <h3>Finalidad</h3>
+      <p>Conectarte con despachos de abogados colaboradores especializados en tu tipo de caso. Tus datos no se usan para otros fines.</p>
+      <h3>Tus derechos</h3>
+      <p>Puedes ejercer tus derechos de acceso, rectificación y supresión escribiendo a info@asturiaslex.es. También puedes reclamar ante la AEPD (www.aepd.es).</p>
+      <h3>Base legal</h3>
+      <p>Consentimiento explícito otorgado al marcar la casilla del formulario. Cumplimos el RGPD (UE) 2016/679 y la LOPDGDD 3/2018.</p>
+    </div>
+    <div class="lcont" id="lc-aviso">
+      <h3>Identificación</h3>
+      <p>AsturiasLex es un servicio de intermediación independiente. No somos un despacho de abogados ni prestamos servicios jurídicos directamente.</p>
+      <h3>Responsabilidad y honorarios</h3>
+      <p>No nos responsabilizamos de los honorarios, condiciones ni servicios ofrecidos por los despachos colaboradores. Las tarifas, incluida la posible gratuidad o no de una primera consulta, las fija cada despacho de forma independiente. Nuestro servicio de intermediación es gratuito para el usuario, pero no garantiza la gratuidad de los servicios jurídicos posteriores. La relación contractual se establece directamente entre el usuario y el despacho.</p>
+      <h3>Legislación</h3>
+      <p>Este aviso se rige por la legislación española. Para cualquier controversia, las partes se someten a los juzgados de Asturias.</p>
+    </div>
+    <div class="lcont" id="lc-cookies">
+      <h3>Política de Cookies</h3>
+      <p>Este sitio usa únicamente cookies técnicas necesarias para el funcionamiento del formulario y verificación SMS. No usamos cookies de seguimiento ni publicidad de terceros.</p>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="logo" style="font-family:'Bebas Neue',sans-serif;font-size:1.4rem;letter-spacing:0.12em;">Asturias<span style="color:var(--oro)">Lex</span></div>
+  <p>© 2026 AsturiasLex · <a href="#legal" onclick="verLegal('privacidad')">Privacidad</a> · <a href="#legal" onclick="verLegal('aviso')">Aviso Legal</a></p>
+  <p style="color:#333">Servicio de intermediación independiente. No somos un despacho de abogados.</p>
+</footer>
+
+<script>
+  // ── Selector especialidades ──
+  let espActual = '';
+  document.querySelectorAll('.esp-btn').forEach(btn => {
+    btn.addEventListener('click', function() {
+      document.querySelectorAll('.esp-btn').forEach(b => b.classList.remove('activo'));
+      this.classList.add('activo');
+      espActual = this.dataset.esp;
+      document.getElementById('especialidad').value = espActual;
+    });
+  });
+
+  // ── SMS lógica ──
+  let codigoSMS = '';
+
+  document.getElementById('leadForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    const tel = document.getElementById('tel-lead').value.trim();
+    if (!tel) return;
+
+    codigoSMS = Math.floor(1000 + Math.random() * 9000).toString();
+    console.log('Código SMS:', codigoSMS);
+    alert('📱 [DEMO] Tu código es: ' + codigoSMS);
+
+    const enmascarado = tel.slice(0,3) + '*** ***' + tel.slice(-2);
+    document.getElementById('tel-mostrado').textContent = enmascarado;
+
+    this.style.display = 'none';
+    document.getElementById('sms-box').style.display = 'block';
+    document.getElementById('d1').focus();
+    iniciarReenvio();
+  });
+
+  // Navegación dígitos
+  document.querySelectorAll('.dig').forEach((input, i, inputs) => {
+    input.addEventListener('input', function() {
+      this.value = this.value.replace(/\D/g, '');
+      if (this.value && i < inputs.length - 1) inputs[i + 1].focus();
+    });
+    input.addEventListener('keydown', function(e) {
+      if (e.key === 'Backspace' && !this.value && i > 0) inputs[i - 1].focus();
+    });
+  });
+
+  document.getElementById('btn-verificar').addEventListener('click', function() {
+    const inputs = document.querySelectorAll('.dig');
+    const introducido = Array.from(inputs).map(i => i.value).join('');
+    if (introducido.length < 4) {
+      document.getElementById('error-sms').textContent = 'Introduce los 4 dígitos.';
+      return;
+    }
+    if (introducido === codigoSMS) {
+      inputs.forEach(i => i.classList.add('ok'));
+      document.getElementById('error-sms').textContent = '';
+      setTimeout(() => {
+        document.getElementById('sms-box').style.display = 'none';
+        document.getElementById('gracias-box').style.display = 'block';
+      }, 500);
+    } else {
+      inputs.forEach(i => { i.classList.add('err'); i.value = ''; });
+      document.getElementById('error-sms').textContent = 'Código incorrecto.';
+      setTimeout(() => inputs.forEach(i => i.classList.remove('err')), 500);
+      inputs[0].focus();
+    }
+  });
+
+  let intervalo;
+  function iniciarReenvio() {
+    const btn = document.getElementById('btn-reenviar');
+    btn.disabled = true;
+    let seg = 30;
+    btn.textContent = 'Reenviar en ' + seg + 's';
+    clearInterval(intervalo);
+    intervalo = setInterval(() => {
+      seg--;
+      btn.textContent = 'Reenviar en ' + seg + 's';
+      if (seg <= 0) {
+        clearInterval(intervalo);
+        btn.disabled = false;
+        btn.textContent = 'Reenviar código';
+      }
+    }, 1000);
+  }
+
+  document.getElementById('btn-reenviar').addEventListener('click', function() {
+    codigoSMS = Math.floor(1000 + Math.random() * 9000).toString();
+    alert('📱 [DEMO] Nuevo código: ' + codigoSMS);
+    document.querySelectorAll('.dig').forEach(i => i.value = '');
+    document.getElementById('error-sms').textContent = '';
+    document.getElementById('d1').focus();
+    iniciarReenvio();
+  });
+
+  // ── Tabs legales ──
+  function verLegal(tab) {
+    document.querySelectorAll('.ltab').forEach(t => t.classList.remove('active'));
+    document.querySelectorAll('.lcont').forEach(c => c.classList.remove('active'));
+    document.getElementById('lc-' + tab).classList.add('active');
+    document.querySelectorAll('.ltab').forEach(t => {
+      if (t.getAttribute('onclick').includes(tab)) t.classList.add('active');
+    });
+    document.getElementById('legal').scrollIntoView({ behavior: 'smooth' });
+  }
+</script>
+</body>
+</html>
